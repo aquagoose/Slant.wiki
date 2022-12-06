@@ -1,0 +1,1 @@
+Mixr is fully compatible with C. 
