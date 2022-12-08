@@ -51,13 +51,10 @@ enum AudioResult {
     OK,
 
     INVALID_BUFFER,
-    INVALID_CHANNELS,
+    INVALID_CHANNEL,
     NO_CHANNELS
 };
 ```
-
-### Creating & Deleting a System
-Creating and deleting a system uses these two functions:
 
 ## Functions
 ### mxCreateSystem
