@@ -15,7 +15,7 @@ typedef struct {
 ```
 
 ### ChannelProperties
-This struct uses an `InterpolationType` enum, which we define here:
+This struct contains an `InterpolationType` enum, which we define here:
 
 ```c
 enum InterpolationType {
@@ -94,3 +94,85 @@ Update the given buffer, with the given data.
 ```c
 AudioResult mxUpdateBuffer(void* system, int32_t buffer, uint8_t* data, uintptr_t dataLength, AudioFormat format);
 ```
+
+### mxPlayBuffer
+Play the given buffer in the given channel.
+
+```c
+AudioResult mxPlayBuffer(void* system, int32_t buffer, uint16_t channel, ChannelProperties properties);
+```
+
+### mxQueueBuffer
+Queue the given buffer on the given channel.
+
+```c
+AudioResult mxQueueBuffer(void* system, int32_t buffer, uint16_t channel);
+```
+
+### mxSetChannelProperties
+Set the properties of a given channel while it is playing.
+
+```c
+AudioResult mxSetChannelProperties(void* system, uint16_t channel, ChannelProperties properties);
+```
+
+### mxPlay
+Resume an already playing channel if it has been paused.
+
+```c
+AudioResult mxPlay(void* system, uint16_t channel);
+```
+
+### mxPause
+Pause a channel, so it can be resumed later.
+
+```c
+AudioResult mxPause(void* system, uint16_t channel);
+```
+
+### mxStop
+Stop a channel. Note: Once a channel has been stopped, `mxPlay` will have no effect.
+
+```c
+AudioResult mxStop(void* system, uint16_t channel);
+```
+
+### mxAdvance
+Advance mixr by a sample.
+
+```c
+uint16_t mxAdvance(void* system);
+```
+
+### mxGetNumChannels
+Query the number of channels available to mixr.
+
+```c
+uint16_t mxGetNumChannels(void* system);
+```
+
+### mxIsPlaying
+Query if the given channel is playing a buffer.
+
+```c
+bool mxIsPlaying(void* system, uint16_t channel);
+```
+
+### mxGetAvailableChannel
+Get an available channel that is not currently playing anything, if any are available.
+
+```c
+uint16_t mxGetAvailableChannel(void* system);
+```
+
+### mxSetBufferFinishedCallback
+Set the callback that will be called when a buffer has finished playing.
+
+```c
+void mxSetBufferFinishedCallback(void* system, BufferFinishedCallback);
+```
+
+## Callbacks
+### BufferFinishedCallback
+```c
+void BufferFinishedCallback(uint16_t channel, int32_t buffer) { ... }
